@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.Input;
 using LifeManagementApp.Models;
 using LifeManagementApp.Services;
 using Microsoft.VisualBasic;
-using ObjCRuntime;
 
 namespace LifeManagementApp.ViewModels;
 

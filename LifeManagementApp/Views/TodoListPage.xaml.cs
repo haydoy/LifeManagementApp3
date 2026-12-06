@@ -12,7 +12,6 @@ public partial class TodoListPage : ContentPage
         BindingContext = _viewModel = viewModel;
     }
 
-    // Also runs when coming BACK from AddTodoPage, so the new todo appears.
     protected override async void OnAppearing()
     {
         base.OnAppearing();

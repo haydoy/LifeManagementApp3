@@ -9,13 +9,10 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="12">
 
-            <!-- Each input has a two-way binding: typing updates the ViewModel property -->
-
             <Label Text="Title *" FontAttributes="Bold" />
             <Entry Text="{Binding Title}"
                    Placeholder="What needs to be done?"
                    ReturnCommand="{Binding SaveCommand}" />
-            <!-- Enter key = Save -->
 
             <Label Text="Notes" FontAttributes="Bold" />
             <Editor Text="{Binding Notes}"
@@ -35,7 +32,6 @@
             <Label Text="Due time" FontAttributes="Bold" />
             <TimePicker Time="{Binding DueTime}" Format="HH:mm" />
 
-            <!-- Validation error (e.g. "Title cannot be empty.") -->
             <Label Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}"
                    TextColor="Red"

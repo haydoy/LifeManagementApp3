@@ -2,17 +2,16 @@ using LifeManagementApp.ViewModels;
 
 namespace LifeManagementApp.Views;
 
-public partial class TodoListPage : ContentPage
+public partial class HomePage : ContentPage
 {
-    private readonly TodoListViewModel _viewModel;
+    private readonly HomeViewModel _viewModel;
 
-    public TodoListPage(TodoListViewModel viewModel)
+    public HomePage(HomeViewModel viewModel)
     {
         InitializeComponent();
         BindingContext = _viewModel = viewModel;
     }
 
-    // Also runs when coming BACK from AddTodoPage, so the new todo appears.
     protected override async void OnAppearing()
     {
         base.OnAppearing();
