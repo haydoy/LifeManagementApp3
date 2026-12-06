@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Shell = the app's navigation frame. TabBar = tabs at the bottom (or top on Windows). -->
+<Shell x:Class="LifeManagementApp.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:LifeManagementApp.Views"
+       Shell.FlyoutBehavior="Disabled"
+       Title="LifeManagementApp">
+
+    <TabBar>
+        <!-- Route = the name used in GoToAsync("//home") -->
+        <!-- DataTemplate = the page is created only when needed, through DI -->
+        <ShellContent Title="Home"
+                      Route="home"
+                      ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Todos"
+                      Route="todos"
+                      ContentTemplate="{DataTemplate views:TodoListPage}" />
+    </TabBar>
+
+</Shell>

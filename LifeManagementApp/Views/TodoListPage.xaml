@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:LifeManagementApp.ViewModels"
+             xmlns:models="clr-namespace:LifeManagementApp.Models"
+             x:Class="LifeManagementApp.Views.TodoListPage"
+             x:DataType="vm:TodoListViewModel"
+             Title="Todos">
+
+    <!-- Row 0 = toolbar (sort + add), Row 1 = list (takes the remaining space) -->
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+
+        <!-- ===== SORT PICKER + ADD BUTTON ===== -->
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <!-- Changing the selection runs OnSelectedSortOptionChanged → ApplySort -->
+            <Picker Title="Sort by"
+                    ItemsSource="{Binding SortOptions}"
+                    SelectedItem="{Binding SelectedSortOption}" />
+            <Button Grid.Column="1"
+                    Text="+ Add"
+                    Command="{Binding AddTodoCommand}" />
+        </Grid>
+
+        <!-- ===== ALL TODOS (CollectionView = scrollable, efficient list) ===== -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Todos}"
+                        SelectionMode="None">
+
+            <!-- Shown when the list is empty -->
+            <CollectionView.EmptyView>
+                <Label Text="No todos yet. Tap '+ Add' to create one."
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="Gray" />
+            </CollectionView.EmptyView>
+
+            <!-- Look of ONE row. Bindings inside refer to a TodoItem. -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TodoItem">
+                    <Border Margin="0,4" Padding="10" Stroke="LightGray" StrokeShape="RoundRectangle 10">
+                        <!-- Columns: [done button] [texts] [priority] [delete] -->
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+
+                            <!-- DONE TOGGLE.
+                                 The command lives in the ViewModel, not in TodoItem, so we use
+                                 RelativeSource to "reach up" to the page's TodoListViewModel.
+                                 CommandParameter="{Binding .}" sends this TodoItem to the command. -->
+                            <Button Text="⬜"
+                                    FontSize="20"
+                                    BackgroundColor="Transparent"
+                                    Padding="0"
+                                    WidthRequest="44"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodoListViewModel}}, Path=ToggleDoneCommand}"
+                                    CommandParameter="{Binding .}">
+                                <!-- When IsDone is true, show ✅ instead of ⬜ -->
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsDone}" Value="True">
+                                        <Setter Property="Text" Value="✅" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                            <!-- TITLE, NOTES, DUE DATE -->
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" FontSize="16">
+                                    <!-- Done items get a strikethrough and fade out -->
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsDone}" Value="True">
+                                            <Setter Property="TextDecorations" Value="Strikethrough" />
+                                            <Setter Property="Opacity" Value="0.5" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Label Text="{Binding Notes}" FontSize="12" TextColor="Gray" />
+                                <Label Text="{Binding DueDate, StringFormat='Due {0:dd.MM.yyyy HH:mm}'}"
+                                       FontSize="12"
+                                       TextColor="Gray" />
+                            </VerticalStackLayout>
+
+                            <!-- PRIORITY -->
+                            <Label Grid.Column="2"
+                                   Text="{Binding Priority, StringFormat='P{0}'}"
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   VerticalOptions="Center" />
+
+                            <!-- DELETE (same RelativeSource trick as the done button) -->
+                            <Button Grid.Column="3"
+                                    Text="🗑"
+                                    BackgroundColor="Transparent"
+                                    Padding="0"
+                                    WidthRequest="44"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodoListViewModel}}, Path=DeleteTodoCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
